@@ -1,8 +1,36 @@
 # Extended Movset
 
-Armas de Terraria com um moveset inteiro em cima de uma arma só: os três botões do mouse
+Mod para tModLoader (Terraria) que dá a cada arma um moveset inteiro: os três botões do mouse
 (esquerdo, meio e direito) combinados com Shift, Ctrl ou Alt dão doze ataques diferentes.
 Os efeitos visuais vêm da biblioteca [AstralFx](../AstralFx/README.md).
+
+Armas incluídas: **Astral Blade** (katana), **Astral Soul** (arco) e **Astral Lance** (lança).
+
+## Stack
+
+- C# / .NET 8 (`net8.0`), como mod de [tModLoader](https://github.com/tModLoader/tModLoader)
+- Dependência de mod: `AstralFx` (declarada em `build.txt` via `modReferences`)
+- Localização em `en-US` e `pt-BR` (`Localization/*.hjson`)
+- Lado: `Both` (cliente e servidor)
+
+## Estrutura de pastas
+
+```
+ExtendedMovset/
+  ExtendedMovset.cs      classe do mod
+  ExtendedMovset.csproj  projeto (referencia o tModLoader e o AstralFx)
+  build.txt              manifesto do mod (autor, versão, dependências)
+  description.txt        descrição exibida no tModLoader
+  Common/
+    Movesets/            framework do moveset (Move, MoveSlots, MovesetItem, MovesetPlayer, MoveCast)
+    Effects/             pintura e efeitos compartilhados (AstralPalette, CosmicWeapon, PortalArt, SlashArt)
+    DebugRecipes.cs      receitas de teste (veja "Receitas de depuração")
+  Content/
+    Items/               as três armas e seus sprites
+    Projectiles/         projéteis e ataques de cada arma
+  Localization/          textos em inglês e português do Brasil
+  Tools/                 recolor-cosmic.ps1 (repintura dos sprites)
+```
 
 ## Como o moveset funciona
 
@@ -99,6 +127,13 @@ Tools\recolor-cosmic.ps1 -Source ..\LunaticMovset-tools\VanillaImages\Item_2273.
 Em jogo, a arma na mão e todos os cortes são desenhados com o `CosmicFill` do AstralFx, que
 troca o brilho do sprite pelo céu animado — o sprite estático é só o ícone do inventário.
 
+## Pré-requisitos
+
+- tModLoader instalado (o `.csproj` importa o `tMLMod.targets` do caminho Steam padrão
+  `C:\Program Files (x86)\Steam\steamapps\common\tModLoader`, quando ele existe)
+- SDK do .NET 8
+- O projeto [AstralFx](../AstralFx/README.md) como pasta irmã, já compilado em Debug
+
 ## Compilando
 
 O `.csproj` procura o `AstralFx.dll` na pasta irmã (`../AstralFx/bin/Debug/net8.0/`), que
@@ -110,3 +145,14 @@ aqui, porque nesta máquina o `ModSources` fica em `Documents\My Games\Terraria`
 ```powershell
 dotnet build
 ```
+
+## Receitas de depuração
+
+Enquanto os ataques estão sendo ajustados, `Common/DebugRecipes.cs` dá a cada arma uma
+receita extra que custa um bloco de terra e não exige estação de criação. Ela vem ligada
+(`Enabled = true`); desligue o campo antes de jogar de verdade, ou apague o arquivo junto
+com as chamadas `DebugRecipes.Add` em `Content/Items`.
+
+## Licença
+
+O repositório não inclui arquivo de licença.
