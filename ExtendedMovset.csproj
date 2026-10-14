@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<AssemblyName>ExtendedMovset</AssemblyName>
+		<RootNamespace>ExtendedMovset</RootNamespace>
+		<Nullable>disable</Nullable>
+	</PropertyGroup>
+
+	<!-- Path is specific to this machine's Steam install; update if tModLoader moves. -->
+	<Import Project="C:\Program Files (x86)\Steam\steamapps\common\tModLoader\tMLMod.targets" Condition="Exists('C:\Program Files (x86)\Steam\steamapps\common\tModLoader\tMLMod.targets')" />
+
+	<!-- The effects library this mod draws with; see its README. It sits beside this
+	     project, both in ModSources and in the folder ModSources links to, so the path is
+	     taken from this project rather than from the tModLoader install. -->
+	<ItemGroup>
+		<Reference Include="AstralFx">
+			<HintPath>$(MSBuildProjectDirectory)\..\AstralFx\bin\Debug\net8.0\AstralFx.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,11 @@
+Armas com movesets completos: cada arma responde aos tres botoes do mouse (esquerdo, meio
+e direito) combinados com Shift, Ctrl ou Alt, dando doze ataques diferentes na mesma arma.
+
+A Astral Blade e uma katana banhada no ceu cosmico, com o moveset do Vergil: um combo de
+tres golpes que lanca cortes na direcao do mouse, Rapid Slash, Judgment Cut e Judgment Cut
+End.
+
+A Astral Soul e o Phantasm banhado no mesmo ceu: levita, inclina-se a frente e dispara um
+feixe cosmico carregavel, ou uma lanca que abre um buraco negro onde acertar.
+
+Os efeitos visuais vem da biblioteca Astral FX.

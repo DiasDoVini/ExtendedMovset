@@ -1,0 +1,61 @@
+Items: {
+	AstralBlade: {
+		DisplayName: Lâmina Astral
+		Tooltip:
+			'''
+			Uma katana temperada no céu noturno
+			Cada golpe abre um corte na direção do cursor
+			'''
+	}
+
+	AstralSoul: {
+		DisplayName: Alma Astral
+		Tooltip:
+			'''
+			Transforma qualquer flecha numa lasca do céu noturno
+			Retesado no próprio céu, ergue quem o carrega do chão
+			'''
+	}
+
+	AstralLance: {
+		DisplayName: Lança Astral
+		Tooltip:
+			'''
+			Uma lança que se arremessa, e o céu junto com ela
+			O que ela atravessa explode atrás dela
+			'''
+	}
+}
+
+Projectiles: {
+	AstralBladeSwing.DisplayName: Lâmina Astral
+	AstralSlash.DisplayName: Corte Astral
+	RapidSlash.DisplayName: Rapid Slash
+	JudgmentCut.DisplayName: Judgment Cut
+	JudgmentCutEnd.DisplayName: Judgment Cut End
+	GravitonWave.DisplayName: Onda Gravitacional
+	AstralBeam.DisplayName: Feixe Astral
+	AstralSingularity.DisplayName: Singularidade Astral
+	SingularityShot.DisplayName: Singularidade
+	AstralBlackHole.DisplayName: Buraco Negro
+	AstralArrow.DisplayName: Flecha Astral
+	ArrowRain.DisplayName: Arrow Rain
+	AstralLanceThrust.DisplayName: Lança Astral
+	AstralLanceCharge.DisplayName: Lança Astral
+	AstralLanceSpear.DisplayName: Lança Astral
+	AstralBurst.DisplayName: Estouro Astral
+}
+
+Moves: {
+	AstralCombo.Name: Combo Astral
+	RapidSlash.Name: Rapid Slash
+	JudgmentCut.Name: Judgment Cut
+	JudgmentCutEnd.Name: Judgment Cut End
+	GravitonPull.Name: Graviton Pull
+	GravitonPush.Name: Graviton Push
+	AstralBeam.Name: Feixe Astral
+	Singularity.Name: Singularidade
+	ArrowRain.Name: Arrow Rain
+	LanceThrust.Name: Estocada
+	ForcefulThrow.Name: Arremesso Forçado
+}

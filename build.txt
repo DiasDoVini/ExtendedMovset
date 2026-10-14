@@ -1,0 +1,8 @@
+author = Vini
+version = 0.1
+displayName = Extended Movset
+homepage =
+description = Armas com doze ataques cada, acionados pelos tres botoes do mouse combinados com Shift, Ctrl ou Alt.
+side = Both
+modReferences = AstralFx
+buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, *.md, Tools\*

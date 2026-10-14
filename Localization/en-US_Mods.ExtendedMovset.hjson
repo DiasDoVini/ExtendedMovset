@@ -1,0 +1,61 @@
+Items: {
+	AstralBlade: {
+		DisplayName: Astral Blade
+		Tooltip:
+			'''
+			A katana quenched in the night sky
+			Every blow opens a cut where the cursor points
+			'''
+	}
+
+	AstralSoul: {
+		DisplayName: Astral Soul
+		Tooltip:
+			'''
+			Turns any arrow into a sliver of the night sky
+			Drawn on the sky itself, it lifts its bearer off the ground
+			'''
+	}
+
+	AstralLance: {
+		DisplayName: Astral Lance
+		Tooltip:
+			'''
+			A spear that throws itself, and the sky with it
+			What it passes through goes off behind it
+			'''
+	}
+}
+
+Projectiles: {
+	AstralBladeSwing.DisplayName: Astral Blade
+	AstralSlash.DisplayName: Astral Slash
+	RapidSlash.DisplayName: Rapid Slash
+	JudgmentCut.DisplayName: Judgment Cut
+	JudgmentCutEnd.DisplayName: Judgment Cut End
+	GravitonWave.DisplayName: Graviton Wave
+	AstralBeam.DisplayName: Astral Beam
+	AstralSingularity.DisplayName: Astral Singularity
+	SingularityShot.DisplayName: Singularity
+	AstralBlackHole.DisplayName: Black Hole
+	AstralArrow.DisplayName: Astral Arrow
+	ArrowRain.DisplayName: Arrow Rain
+	AstralLanceThrust.DisplayName: Astral Lance
+	AstralLanceCharge.DisplayName: Astral Lance
+	AstralLanceSpear.DisplayName: Astral Lance
+	AstralBurst.DisplayName: Astral Burst
+}
+
+Moves: {
+	AstralCombo.Name: Astral Combo
+	RapidSlash.Name: Rapid Slash
+	JudgmentCut.Name: Judgment Cut
+	JudgmentCutEnd.Name: Judgment Cut End
+	GravitonPull.Name: Graviton Pull
+	GravitonPush.Name: Graviton Push
+	AstralBeam.Name: Astral Beam
+	Singularity.Name: Singularity
+	ArrowRain.Name: Arrow Rain
+	LanceThrust.Name: Lance Thrust
+	ForcefulThrow.Name: Forceful Throw
+}
