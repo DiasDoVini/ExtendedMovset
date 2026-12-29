@@ -1,11 +1,7 @@
-Armas com movesets completos: cada arma responde aos tres botoes do mouse (esquerdo, meio
-e direito) combinados com Shift, Ctrl ou Alt, dando doze ataques diferentes na mesma arma.
+Weapons with full movesets: each weapon answers to the three mouse buttons (left, middle and right) combined with Shift, Ctrl or Alt, giving twelve different attacks on the same weapon.
 
-A Astral Blade e uma katana banhada no ceu cosmico, com o moveset do Vergil: um combo de
-tres golpes que lanca cortes na direcao do mouse, Rapid Slash, Judgment Cut e Judgment Cut
-End.
+The Astral Blade is a katana bathed in the cosmic sky, with Vergil's moveset: a three-hit combo that throws slashes toward the mouse, Rapid Slash, Judgment Cut and Judgment Cut End.
 
-A Astral Soul e o Phantasm banhado no mesmo ceu: levita, inclina-se a frente e dispara um
-feixe cosmico carregavel, ou uma lanca que abre um buraco negro onde acertar.
+The Astral Soul is the Phantasm bathed in the same sky: it levitates, leans forward and fires a chargeable cosmic beam, or a spear that opens a black hole where it lands.
 
-Os efeitos visuais vem da biblioteca Astral FX.
+The visual effects come from the Astral FX library.
