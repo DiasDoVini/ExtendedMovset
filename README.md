@@ -1,158 +1,160 @@
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 # Extended Movset
 
-Mod para tModLoader (Terraria) que dá a cada arma um moveset inteiro: os três botões do mouse
-(esquerdo, meio e direito) combinados com Shift, Ctrl ou Alt dão doze ataques diferentes.
-Os efeitos visuais vêm da biblioteca [AstralFx](../AstralFx/README.md).
+A tModLoader (Terraria) mod that gives each weapon a whole moveset: the three mouse buttons
+(left, middle and right) combined with Shift, Ctrl or Alt give twelve different attacks.
+The visual effects come from the [AstralFx](../AstralFx/README.md) library.
 
-Armas incluídas: **Astral Blade** (katana), **Astral Soul** (arco) e **Astral Lance** (lança).
+Included weapons: **Astral Blade** (katana), **Astral Soul** (bow) and **Astral Lance** (spear).
 
 ## Stack
 
-- C# / .NET 8 (`net8.0`), como mod de [tModLoader](https://github.com/tModLoader/tModLoader)
-- Dependência de mod: `AstralFx` (declarada em `build.txt` via `modReferences`)
-- Localização em `en-US` e `pt-BR` (`Localization/*.hjson`)
-- Lado: `Both` (cliente e servidor)
+- C# / .NET 8 (`net8.0`), as a [tModLoader](https://github.com/tModLoader/tModLoader) mod
+- Mod dependency: `AstralFx` (declared in `build.txt` via `modReferences`)
+- Localization in `en-US` and `pt-BR` (`Localization/*.hjson`)
+- Side: `Both` (client and server)
 
-## Estrutura de pastas
+## Folder structure
 
 ```
 ExtendedMovset/
-  ExtendedMovset.cs      classe do mod
-  ExtendedMovset.csproj  projeto (referencia o tModLoader e o AstralFx)
-  build.txt              manifesto do mod (autor, versão, dependências)
-  description.txt        descrição exibida no tModLoader
+  ExtendedMovset.cs      mod class
+  ExtendedMovset.csproj  project (references tModLoader and AstralFx)
+  build.txt              mod manifest (author, version, dependencies)
+  description.txt        description shown in tModLoader
   Common/
-    Movesets/            framework do moveset (Move, MoveSlots, MovesetItem, MovesetPlayer, MoveCast)
-    Effects/             pintura e efeitos compartilhados (AstralPalette, CosmicWeapon, PortalArt, SlashArt)
-    DebugRecipes.cs      receitas de teste (veja "Receitas de depuração")
+    Movesets/            moveset framework (Move, MoveSlots, MovesetItem, MovesetPlayer, MoveCast)
+    Effects/             shared painting and effects (AstralPalette, CosmicWeapon, PortalArt, SlashArt)
+    DebugRecipes.cs      test recipes (see "Debug recipes")
   Content/
-    Items/               as três armas e seus sprites
-    Projectiles/         projéteis e ataques de cada arma
-  Localization/          textos em inglês e português do Brasil
-  Tools/                 recolor-cosmic.ps1 (repintura dos sprites)
+    Items/               the three weapons and their sprites
+    Projectiles/         projectiles and attacks of each weapon
+  Localization/          English and Brazilian Portuguese texts
+  Tools/                 recolor-cosmic.ps1 (sprite repainting)
 ```
 
-## Como o moveset funciona
+## How the moveset works
 
-`Common/Movesets` é o framework, e não sabe nada sobre as armas:
+`Common/Movesets` is the framework, and it knows nothing about the weapons:
 
-- **`MoveSlots`** — o índice de um ataque é `estância * 3 + botão`, então um moveset é
-  simplesmente um vetor de doze posições. As vazias ficam `null` e não fazem nada.
-- **`Move`** — o nome do ataque (uma chave de localização), o cooldown em ticks, se ele se
-  repete enquanto o botão fica pressionado, e o que ele faz.
-- **`MovesetItem`** — o `ModItem` que carrega esse vetor. `VanillaSlot` é a única posição
-  que continua sendo tratada pelo jogo, para armas que querem um ataque normal por baixo
-  do moveset (um arco gastando flechas, por exemplo); todo o resto é bloqueado no
-  `CanUseItem`, então a arma nunca ataca sozinha.
-- **`MovesetPlayer`** — lê o mouse e a tecla modificadora a cada tick, decide a posição e
-  chama o ataque. A estância é capturada no clique, então soltar o Shift no meio de um
-  ataque não o transforma em outro. Também é dele o estado que os ataques pedem
-  emprestado do jogador: `Levitate`, `Lean`, `Drive` (dash), `Occupy` (enquanto um ataque
-  toca, nenhum outro começa) e o passo do combo.
-- **`MoveCast`** — mira no cursor e cria o projétil com o dano da arma.
+- **`MoveSlots`** — an attack's index is `stance * 3 + button`, so a moveset is
+  simply an array of twelve slots. Empty ones stay `null` and do nothing.
+- **`Move`** — the attack's name (a localization key), the cooldown in ticks, whether it
+  repeats while the button is held, and what it does.
+- **`MovesetItem`** — the `ModItem` that carries this array. `VanillaSlot` is the only
+  slot still handled by the game, for weapons that want a normal attack underneath
+  the moveset (a bow spending arrows, for example); everything else is blocked in
+  `CanUseItem`, so the weapon never attacks on its own.
+- **`MovesetPlayer`** — reads the mouse and the modifier key every tick, decides the slot and
+  calls the attack. The stance is captured at the click, so releasing Shift in the middle of
+  an attack doesn't turn it into another one. It also holds the state that attacks borrow
+  from the player: `Levitate`, `Lean`, `Drive` (dash), `Occupy` (while an attack
+  plays, no other starts) and the combo step.
+- **`MoveCast`** — aims at the cursor and creates the projectile with the weapon's damage.
 
-Ctrl é a mesma tecla do Smart Cursor do jogo e Alt a do Smart Select, então segurá-las
-também mexe nessas opções. É o mesmo caminho que o Lunatic Movset já usa.
+Ctrl is the same key as the game's Smart Cursor and Alt the one for Smart Select, so holding them
+also toggles those options. It's the same path the Lunatic Movset already uses.
 
-Um ataque que precisa segurar o jogador no lugar é um `HeldMove` (veja
-`Content/Projectiles/HeldMove.cs`): ele ocupa o moveset a cada tick, posiciona o braço e
-morre sozinho quando sua duração acaba.
+An attack that needs to hold the player in place is a `HeldMove` (see
+`Content/Projectiles/HeldMove.cs`): it occupies the moveset every tick, positions the arm and
+dies on its own when its duration ends.
 
 ## Astral Blade
 
-A katana do jogo temperada no céu cósmico. Receita: Katana + 18 Barras Lunares + 12
-Fragmentos de Nebulosa + 12 de Poeira Estelar, no Manipulador Ancião.
+The game's katana tempered in the cosmic sky. Recipe: Katana + 18 Luminite Bars + 12
+Nebula Fragments + 12 Stardust Fragments, at the Ancient Manipulator.
 
-| Comando | Ataque |
+| Input | Attack |
 | --- | --- |
-| Botão esquerdo | **Combo Astral** — corte descendente, corte ascendente pela mesma linha e uma estocada; cada golpe lança um corte na direção do cursor |
-| Botão do meio | **Graviton Pull** — a lâmina é cravada para baixo e a onda arrasta tudo para dentro |
-| Botão direito | **Judgment Cut** — abre uma dobra do espaço onde o cursor aponta, puxa o que estiver perto e retalha tudo lá dentro antes de implodir |
-| Shift + esquerdo | **Rapid Slash** — um único avanço rápido até o cursor, imune enquanto dura, deixando uma fileira de cortes pendurada no ar |
-| Shift + meio | **Graviton Push** — a lâmina é atirada para cima e a mesma onda arremessa tudo para longe |
-| Alt + meio | **Judgment Cut End** — o mundo escurece, tudo no alcance congela enquanto uma tempestade de cortes o cruza, e o golpe final devolve o tempo numa explosão |
+| Left button | **Astral Combo** — downward slash, upward slash along the same line and a thrust; each hit launches a slash toward the cursor |
+| Middle button | **Graviton Pull** — the blade is driven downward and the wave drags everything inward |
+| Right button | **Judgment Cut** — opens a fold in space where the cursor points, pulls in whatever is nearby and slashes everything inside before imploding |
+| Shift + left | **Rapid Slash** — a single fast dash to the cursor, invulnerable while it lasts, leaving a row of slashes hanging in the air |
+| Shift + middle | **Graviton Push** — the blade is thrown upward and the same wave hurls everything away |
+| Alt + middle | **Judgment Cut End** — the world darkens, everything in range freezes while a storm of slashes crosses it, and the final blow returns time in an explosion |
 
 ## Astral Soul
 
-O Phantasm com a mesma pintura. Receita: Phantasm + 18 Barras Lunares + 12 Fragmentos de
-Nebulosa + 12 de Vórtex, no Manipulador Ancião.
+The Phantasm with the same paint. Recipe: Phantasm + 18 Luminite Bars + 12 Nebula Fragments +
+12 Vortex Fragments, at the Ancient Manipulator.
 
-| Comando | Ataque |
+| Input | Attack |
 | --- | --- |
-| Botão esquerdo | tiro normal, gastando flechas — que saem como lascas do céu |
-| Botão do meio | **Arrow Rain** — o jogador salta, atira uma flecha para cima num portal cósmico, e ela volta por um segundo portal aberto sobre o inimigo mais próximo, como chuva |
-| Botão direito | **Feixe Astral** — o jogador salta, fica parado no ar inclinado à frente e solta um feixe cósmico reto com um projétil na ponta; segurar o botão carrega o tiro |
-| Shift + direito | **Singularidade** — a mesma postura, mas o que sai do arco é uma semente: onde ela bater, vira um buraco negro que puxa inimigos e itens por três segundos e depois explode |
+| Left button | normal shot, spending arrows — which come out as shards of the sky |
+| Middle button | **Arrow Rain** — the player jumps, shoots an arrow upward into a cosmic portal, and it comes back through a second portal opened over the nearest enemy, like rain |
+| Right button | **Astral Beam** — the player jumps, stays still in the air leaning forward and releases a straight cosmic beam with a projectile at the tip; holding the button charges the shot |
+| Shift + right | **Singularity** — the same stance, but what leaves the bow is a seed: where it hits, it becomes a black hole that pulls in enemies and items for three seconds and then explodes |
 
 ## Astral Lance
 
-O Gungnir na mesma pintura. Receita: Gungnir + 18 Barras Lunares + 12 Fragmentos Solares +
-12 de Poeira Estelar, no Manipulador Ancião.
+Gungnir in the same paint. Recipe: Gungnir + 18 Luminite Bars + 12 Solar Fragments +
+12 Stardust Fragments, at the Ancient Manipulator.
 
-| Comando | Ataque |
+| Input | Attack |
 | --- | --- |
-| Botão esquerdo | **Estocada** — a lança é recolhida ao quadril e projetada no cursor |
-| Botão direito | **Arremesso Forçado** — salta, fica no ar com a lança puxada por cima do ombro, e a arremessa no cursor; ela atravessa tudo deixando um feixe cósmico e explode em cada inimigo que passa e no bloco onde crava |
+| Left button | **Thrust** — the spear is pulled back to the hip and projected at the cursor |
+| Right button | **Forced Throw** — jumps, stays in the air with the spear pulled over the shoulder, and throws it at the cursor; it pierces everything leaving a cosmic beam and explodes on each enemy it passes and on the block where it lodges |
 
-O arremesso e os dois tiros do arco saem todos da mesma base (`AstralCast`), que é quem
-cuida do salto, da suspensão no ar, da inclinação e da carga; cada um só decide o que sai
-da mão no fim.
+The throw and the bow's two shots all come from the same base (`AstralCast`), which handles
+the jump, the suspension in the air, the lean and the charge; each one only decides what leaves
+the hand at the end.
 
-## A escala da distorção
+## The distortion scale
 
-O `DistortionSystem` do AstralFx mede a força de cada tipo numa unidade diferente, e errar
-isso é o que faz um efeito sair exagerado. Pelo shader (`Shaders/AstralFx/Distortion.fx`):
+AstralFx's `DistortionSystem` measures the strength of each type in a different unit, and getting
+this wrong is what makes an effect come out exaggerated. From the shader (`Shaders/AstralFx/Distortion.fx`):
 
-| Tipo | Unidade da força | Faixa que funciona |
+| Type | Strength unit | Range that works |
 | --- | --- | --- |
-| `Shockwave`, `Ripple`, `Heat`, `Beam` | pixels do mundo | 3 a 40, conforme o raio |
-| `Pinch`, `Bulge` | fração do deslocamento | 0,3 a 1,5 |
-| `Swirl` | **radianos** | 0,8 a 2,0 |
+| `Shockwave`, `Ripple`, `Heat`, `Beam` | world pixels | 3 to 40, depending on the radius |
+| `Pinch`, `Bulge` | fraction of the displacement | 0.3 to 1.5 |
+| `Swirl` | **radians** | 0.8 to 2.0 |
 
-O `progress` também muda de sentido: no `Shockwave` é onde a frente está, no `Pinch` é o
-miolo que fica intocado (útil para não amassar o próprio sprite do golpe), e nos outros não
-é usado. O `Beam` tem uma ondulação embutida no shader, então nada que precise parecer uma
-linha reta deve usá-lo — o Feixe Astral não usa distorção nenhuma por isso.
+`progress` also changes meaning: in `Shockwave` it is where the front is, in `Pinch` it is the
+core that stays untouched (useful to avoid crushing the attack's own sprite), and in the others it
+is unused. `Beam` has a ripple built into the shader, so nothing that needs to look like a
+straight line should use it — the Astral Beam uses no distortion at all for this reason.
 
-## Arte
+## Art
 
-Os sprites em `Content/Items` são os do jogo repintados por
-`Tools/recolor-cosmic.ps1`, que coloca cada pixel numa rampa do céu noturno pelo seu
-brilho e salpica algumas estrelas douradas nas partes iluminadas:
+The sprites in `Content/Items` are the game's own, repainted by
+`Tools/recolor-cosmic.ps1`, which places each pixel on a night-sky ramp by its
+brightness and sprinkles a few golden stars on the lit parts:
 
 ```powershell
 Tools\recolor-cosmic.ps1 -Source ..\LunaticMovset-tools\VanillaImages\Item_2273.png -Output Content\Items\AstralBlade.png -Gamma 0.85
 ```
 
-Em jogo, a arma na mão e todos os cortes são desenhados com o `CosmicFill` do AstralFx, que
-troca o brilho do sprite pelo céu animado — o sprite estático é só o ícone do inventário.
+In game, the weapon in hand and all the slashes are drawn with AstralFx's `CosmicFill`, which
+replaces the sprite's brightness with the animated sky — the static sprite is only the inventory icon.
 
-## Pré-requisitos
+## Prerequisites
 
-- tModLoader instalado (o `.csproj` importa o `tMLMod.targets` do caminho Steam padrão
-  `C:\Program Files (x86)\Steam\steamapps\common\tModLoader`, quando ele existe)
-- SDK do .NET 8
-- O projeto [AstralFx](../AstralFx/README.md) como pasta irmã, já compilado em Debug
+- tModLoader installed (the `.csproj` imports `tMLMod.targets` from the default Steam path
+  `C:\Program Files (x86)\Steam\steamapps\common\tModLoader`, when it exists)
+- .NET 8 SDK
+- The [AstralFx](../AstralFx/README.md) project as a sibling folder, already built in Debug
 
-## Compilando
+## Building
 
-O `.csproj` procura o `AstralFx.dll` na pasta irmã (`../AstralFx/bin/Debug/net8.0/`), que
-existe tanto em `Dev` quanto em `ModSources`, já que as duas são a mesma coisa por
-junction. O caminho que o README do AstralFx sugere (`$(tMLPath)\..\ModSources`) não vale
-aqui, porque nesta máquina o `ModSources` fica em `Documents\My Games\Terraria`, e
-`tMLPath` é só o nome do `tModLoader.dll`.
+The `.csproj` looks for `AstralFx.dll` in the sibling folder (`../AstralFx/bin/Debug/net8.0/`), which
+exists in both `Dev` and `ModSources`, since the two are the same thing through a
+junction. The path that AstralFx's README suggests (`$(tMLPath)\..\ModSources`) doesn't apply
+here, because on this machine `ModSources` is in `Documents\My Games\Terraria`, and
+`tMLPath` is just the name of `tModLoader.dll`.
 
 ```powershell
 dotnet build
 ```
 
-## Receitas de depuração
+## Debug recipes
 
-Enquanto os ataques estão sendo ajustados, `Common/DebugRecipes.cs` dá a cada arma uma
-receita extra que custa um bloco de terra e não exige estação de criação. Ela vem ligada
-(`Enabled = true`); desligue o campo antes de jogar de verdade, ou apague o arquivo junto
-com as chamadas `DebugRecipes.Add` em `Content/Items`.
+While the attacks are being tuned, `Common/DebugRecipes.cs` gives each weapon an extra
+recipe that costs one dirt block and requires no crafting station. It comes enabled
+(`Enabled = true`); turn the field off before playing for real, or delete the file along
+with the `DebugRecipes.Add` calls in `Content/Items`.
 
-## Licença
+## License
 
-O repositório não inclui arquivo de licença.
+The repository does not include a license file.
